@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#062f35">
+<title>AquaAlert | Water Quality Monitor</title>
+<style>
+:root{--navy:#062f35;--deep:#041f27;--teal:#0b8f87;--aqua:#62e0d0;--mint:#dffaf4;--ink:#14343a;--muted:#60777b;--white:#fff;--line:#dcebea;--orange:#ffb65c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#f5fbfa;line-height:1.6}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(4,31,39,.94);backdrop-filter:blur(12px);color:white;border-bottom:1px solid #ffffff20}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.2px;font-size:1.12rem}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#72f0d7,#0b8f87);display:grid;place-items:center;color:#04363b;font-size:21px}.navlinks{display:flex;gap:23px;font-size:.9rem;color:#d5e9e8}.navlinks a:hover{color:var(--aqua)}.menu{display:none;background:none;color:white;border:1px solid #ffffff55;border-radius:9px;padding:7px 10px;font-size:1.1rem}
+.hero{background:radial-gradient(circle at 80% 20%,#137d7b66,transparent 28%),linear-gradient(135deg,var(--deep),#07545a 72%,#087d78);color:white;overflow:hidden;position:relative}.hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid #9cf7e633;border-radius:50%;right:-100px;bottom:-240px;box-shadow:0 0 0 45px #9cf7e60b,0 0 0 90px #9cf7e608}.hero-inner{padding:92px 0 100px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:45px;position:relative;z-index:1}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#9ff6e8;text-transform:uppercase;font-weight:800;letter-spacing:1.7px;font-size:.75rem}.eyebrow:before{content:"";width:22px;height:2px;background:var(--aqua)}h1{font-size:clamp(2.7rem,6vw,5rem);line-height:1.02;letter-spacing:-2.8px;margin:18px 0}.hero h1 span{color:var(--aqua)}.lead{font-size:1.12rem;color:#d4e9e7;max-width:560px}.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border-radius:10px;font-weight:750;font-size:.92rem;transition:.2s}.btn-primary{background:var(--aqua);color:#04363b}.btn-primary:hover{transform:translateY(-2px);box-shadow:0 9px 25px #0003}.btn-ghost{border:1px solid #ffffff66;color:white}.hero-visual{min-height:350px;display:grid;place-items:center}.device{width:min(330px,90%);padding:19px;border-radius:28px;background:linear-gradient(145deg,#e8f9f5,#a7d9d1);box-shadow:0 28px 70px #00191d80;transform:rotate(3deg);color:#123b40}.device-top{display:flex;justify-content:space-between;align-items:center;font-weight:850;font-size:.8rem;letter-spacing:1px}.device-screen{background:#082f35;color:#d9fff6;border-radius:15px;margin:17px 0;padding:19px}.screen-label{font-size:.68rem;color:#82bcb5;letter-spacing:1.4px}.screen-value{font-size:2rem;font-weight:850;line-height:1.2}.screen-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:14px}.screen-grid div{border-top:1px solid #ffffff24;padding-top:10px}.screen-grid small{display:block;color:#91c6c0;font-size:.68rem}.screen-grid b{font-size:1.05rem}.device-bottom{display:flex;justify-content:space-between;align-items:center;font-size:.75rem;font-weight:750}.status{display:inline-flex;align-items:center;gap:6px;color:#087d69}.dot{width:8px;height:8px;background:#18b88a;border-radius:50%;box-shadow:0 0 0 4px #18b88a22}
+section{padding:82px 0}.section-head{max-width:680px;margin-bottom:36px}.kicker{color:var(--teal);font-weight:850;font-size:.76rem;letter-spacing:1.6px;text-transform:uppercase}.section-head h2{font-size:clamp(2rem,4vw,3rem);line-height:1.12;letter-spacing:-1.2px;margin:9px 0 13px;color:var(--navy)}.section-head p{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:23px;box-shadow:0 8px 25px #0c515008}.card-icon{width:45px;height:45px;border-radius:13px;background:var(--mint);display:grid;place-items:center;font-size:1.35rem;margin-bottom:16px}.card h3{margin:0 0 7px;color:var(--navy);font-size:1.08rem}.card p{margin:0;color:var(--muted);font-size:.92rem}.split{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}.dark-panel{background:var(--navy);color:white;border-radius:22px;padding:30px}.dark-panel h3{margin:0 0 10px;font-size:1.35rem}.dark-panel p{color:#c2ddda;margin:0}.sdg{display:flex;align-items:center;gap:18px;margin-top:24px}.sdg-number{width:64px;height:64px;border-radius:14px;background:#23a66e;display:grid;place-items:center;font-size:2rem;font-weight:900}.sdg strong{display:block}.sdg small{color:#c2ddda}.gap-list{display:grid;gap:13px}.gap-row{display:flex;gap:13px;align-items:flex-start;padding:15px;background:white;border:1px solid var(--line);border-radius:13px}.gap-row b{display:block;color:var(--navy)}.gap-row span{color:var(--muted);font-size:.9rem}.check{color:var(--teal);font-size:1.15rem;font-weight:900}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.step{background:white;border:1px solid var(--line);border-radius:15px;padding:18px 15px;position:relative}.step-no{width:32px;height:32px;border-radius:10px;background:var(--navy);color:var(--aqua);display:grid;place-items:center;font-weight:850;margin-bottom:15px}.step h3{font-size:.92rem;margin:0 0 6px;color:var(--navy)}.step p{font-size:.82rem;color:var(--muted);margin:0}.flow{background:#e7f7f3;border:1px solid #cdece5;border-radius:20px;padding:28px;margin-top:28px}.flowline{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}.flowbox{background:white;border:1px solid #c8e6df;border-radius:12px;padding:13px 16px;text-align:center;font-weight:800;color:var(--navy);min-width:125px}.arrow{color:var(--teal);font-size:1.4rem;font-weight:900}.flow-note{text-align:center;color:var(--muted);font-size:.82rem;margin:17px 0 0}.table-wrap{overflow-x:auto;background:white;border:1px solid var(--line);border-radius:16px}table{border-collapse:collapse;width:100%;min-width:650px}th,td{text-align:left;padding:15px 17px;border-bottom:1px solid var(--line);font-size:.9rem}th{background:#eaf8f5;color:var(--navy);font-size:.78rem;text-transform:uppercase;letter-spacing:.7px}td{color:var(--muted)}tr:last-child td{border-bottom:0}.pending{display:inline-block;padding:4px 9px;border-radius:20px;background:#fff1dc;color:#8b570e;font-size:.75rem;font-weight:800}.notice{margin-top:18px;padding:17px 19px;background:#fff8eb;border:1px solid #f5dfb8;border-radius:13px;color:#73501d;font-size:.9rem}.impact{background:linear-gradient(135deg,#e7f8f4,#f5fbfa)}.impact .card{border-color:#d1eee7}.team{display:flex;gap:12px;flex-wrap:wrap}.member{background:white;border:1px solid var(--line);border-radius:12px;padding:12px 15px;font-size:.88rem;color:var(--muted)}.member b{color:var(--navy);display:block}.cta{background:linear-gradient(130deg,#06333a,#087b74);color:white;text-align:center;padding:65px 25px;border-radius:24px}.cta h2{font-size:2.2rem;line-height:1.15;margin:0 0 10px}.cta p{color:#c9e8e4;margin:0}.cta .btn{margin-top:22px}footer{background:#041f27;color:#b8d4d0;padding:25px 0;font-size:.82rem}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.foot strong{color:white}
+
+.hardware-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:stretch}.hardware-board{background:linear-gradient(145deg,#062f35,#0b5558);color:#eafffa;border-radius:22px;padding:24px;box-shadow:0 16px 35px #062f351c}.board-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:850;font-size:.82rem;letter-spacing:.5px}.board-live{color:#9ff6e8;font-size:.7rem}.board-live i{display:inline-block;width:7px;height:7px;background:#62e0d0;border-radius:50%;margin-right:5px}.esp-board{width:min(330px,100%);margin:30px auto 0;background:linear-gradient(135deg,#183c58,#245d7a);border:2px solid #6e9eb0;border-radius:16px;padding:20px;text-align:center;box-shadow:inset 0 0 0 5px #ffffff0c}.esp-chip{width:105px;height:72px;margin:auto auto 10px;display:grid;place-items:center;background:#111d29;border:2px solid #8196a1;border-radius:9px;font-weight:900;font-size:1.35rem;letter-spacing:2px;color:#8ee8dc}.esp-pins{font-size:.78rem;color:#d4f0ee}.esp-board small{color:#b5d7d5}.wire-lines{text-align:center;color:#62e0d0;font-size:1.8rem;font-weight:900;letter-spacing:18px;margin:8px 0}.sensor-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sensor-tiles div,.output-tiles div{background:#ffffff12;border:1px solid #ffffff26;border-radius:12px;padding:12px 8px;text-align:center}.sensor-tiles b{display:block;font-size:.85rem}.sensor-tiles small{display:block;color:#b8d9d5;font-size:.68rem;margin-top:4px}.output-tiles{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}.output-tiles div{font-size:.82rem;font-weight:750}.board-caption{text-align:center;color:#b8d9d5;font-size:.72rem;margin:15px 0 0}.hardware-parts{display:grid;gap:12px}.hardware-parts .card{padding:19px}.hardware-parts .card-icon{margin-bottom:10px}
+@media(max-width:800px){.hardware-layout{grid-template-columns:1fr}}
+@media(max-width:520px){.hardware-board{padding:17px}.sensor-tiles{grid-template-columns:1fr}.sensor-tiles div{display:flex;justify-content:space-between;gap:10px;align-items:center}.sensor-tiles small{margin:0;text-align:right}}
+
+@media(max-width:800px){.navlinks{display:none;position:absolute;top:72px;left:0;right:0;background:#041f27;padding:18px 22px;flex-direction:column;gap:14px}.navlinks.open{display:flex}.menu{display:block}.hero-inner{grid-template-columns:1fr;padding:65px 0 75px;gap:20px}.hero-visual{min-height:290px}.grid{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr;gap:25px}.steps{grid-template-columns:1fr 1fr}.section-head{margin-bottom:27px}section{padding:64px 0}}
+@media(max-width:520px){.wrap{width:min(100% - 30px,1120px)}.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.hero h1{letter-spacing:-1.7px}.hero-inner{padding-top:55px}.flow{padding:19px 12px}.flowbox{min-width:105px;padding:10px;font-size:.82rem}.arrow{font-size:1rem}.cta h2{font-size:1.8rem}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#home"><span class="logo">💧</span><span>AquaAlert</span></a>
+  <nav class="navlinks" id="navlinks"><a href="#about">About</a><a href="#problem">Problem</a><a href="#solution">Solution</a><a href="#prototype">Prototype</a><a href="#hardware">Hardware Model</a><a href="#live-demo">Live Demo</a><a href="#testing">Testing</a><a href="#impact">Impact</a></nav>
+  <button class="menu" id="menu" aria-label="Toggle navigation">☰</button>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="wrap hero-inner">
+  <div><div class="eyebrow">SDG 6 · Clean Water and Sanitation</div>
+    <h1>Know your water.<br><span>Stay alert.</span></h1>
+    <p class="lead"><b>AquaAlert</b> is a low-cost, portable water-quality screening concept designed to help households and communities notice possible water-quality concerns earlier.</p>
+    <div class="actions"><a class="btn btn-primary" href="#solution">Explore the project ↓</a><a class="btn btn-ghost" href="#prototype">How it works</a></div>
+  </div>
+  <div class="hero-visual"><div class="device">
+    <div class="device-top"><span>💧 AQUAALERT</span><span>● READY</span></div>
+    <div class="device-screen"><div class="screen-label">WATER SCREENING CONCEPT</div><div class="screen-value">AquaAlert</div><div class="screen-grid"><div><small>pH</small><b>Sensor input</b></div><div><small>TURBIDITY</small><b>Sensor input</b></div><div><small>TDS</small><b>Sensor input</b></div><div><small>STATUS</small><b>Check range</b></div></div></div>
+    <div class="device-bottom"><span class="status"><i class="dot"></i> Screening unit</span><span>SDG 6</span></div>
+  </div></div>
+</div></section>
+
+<section id="about"><div class="wrap"><div class="section-head"><div class="kicker">01 · Project overview</div><h2>A simple first step towards safer water awareness.</h2><p>AquaAlert combines basic sensor readings with a clear warning when selected readings need attention. It is intended for homes, community volunteers and local water-monitoring groups.</p></div>
+<div class="grid">
+  <article class="card"><div class="card-icon">🏡</div><h3>Designed for communities</h3><p>Focused on wells, storage tanks and other local water sources used by households.</p></article>
+  <article class="card"><div class="card-icon">📟</div><h3>Multiple indicators</h3><p>Brings pH, turbidity and TDS/conductivity sensing together in one concept device.</p></article>
+  <article class="card"><div class="card-icon">🔔</div><h3>Clear warning</h3><p>A display with LED or buzzer alert can indicate when a reading is outside the selected screening range.</p></article>
+</div></div></section>
+
+<section id="problem" style="background:#edf7f5"><div class="wrap split">
+  <div><div class="section-head"><div class="kicker">02 · The problem</div><h2>Water quality is not always checked regularly.</h2><p>People may unknowingly use water from wells, storage tanks and other local sources without knowing whether its quality needs attention. Undetected concerns can continue if testing is not accessible or regular.</p></div>
+    <div class="gap-list"><div class="gap-row"><b class="check">✓</b><div><b>Households and communities</b><span>People who depend on local sources can be affected.</span></div></div><div class="gap-row"><b class="check">✓</b><div><b>Limited routine checking</b><span>A baseline household survey is planned; no survey results are assumed.</span></div></div><div class="gap-row"><b class="check">✓</b><div><b>Need for early awareness</b><span>Screening can encourage timely confirmatory testing and safer decisions.</span></div></div></div>
+  </div>
+  <div class="dark-panel"><div class="kicker" style="color:#8debdc">Global goal</div><h3>Clean Water and Sanitation</h3><p>AquaAlert is aligned with SDG 6, particularly targets 6.1 (safe and affordable drinking water) and 6.3 (improve water quality). It is also linked to SDG 3 – Good Health and Well-being.</p><div class="sdg"><div class="sdg-number">6</div><div><strong>SDG 6</strong><small>Clean Water and Sanitation</small></div></div></div>
+</div></section>
+
+<section><div class="wrap"><div class="section-head"><div class="kicker">03 · Existing solutions and gap</div><h2>What is missing?</h2><p>Current approaches each have strengths, but they may not provide an affordable, convenient way to screen several basic indicators together.</p></div>
+<div class="table-wrap"><table><thead><tr><th>Existing solution</th><th>Strengths</th><th>Limitations</th></tr></thead><tbody>
+<tr><td><b>Laboratory water testing</b></td><td>More complete and reliable analysis</td><td>May cost more and take time; not always nearby</td></tr>
+<tr><td><b>Commercial handheld meters</b></td><td>Quick readings for selected parameters</td><td>May be costly; often measure only one parameter</td></tr>
+<tr><td><b>Visual checks / home test strips</b></td><td>Simple and inexpensive</td><td>Limited accuracy and cannot detect many contaminants</td></tr>
+</tbody></table></div>
+<div class="notice"><b>Identified gap:</b> An affordable, easy-to-use first-screening tool that checks several basic water indicators and gives a clear warning when readings are outside set ranges. AquaAlert cannot replace certified laboratory testing.</div>
+</div></section>
+
+<section id="solution" style="background:#edf7f5"><div class="wrap"><div class="section-head"><div class="kicker">04 · Proposed solution</div><h2>Three readings. One simple screening unit.</h2><p>The concept uses basic sensors connected to a microcontroller. Readings are displayed and compared with screening limits selected by the project team.</p></div>
+<div class="grid">
+  <article class="card"><div class="card-icon">⚗️</div><h3>pH sensing</h3><p>Provides a pH reading for the water sample.</p></article>
+  <article class="card"><div class="card-icon">🌫️</div><h3>Turbidity sensing</h3><p>Helps indicate changes in water clarity.</p></article>
+  <article class="card"><div class="card-icon">🧪</div><h3>TDS / conductivity</h3><p>Shows variation in dissolved-solids-related readings.</p></article>
+</div>
+<div class="flow"><div class="flowline"><div class="flowbox">Water sample</div><span class="arrow">→</span><div class="flowbox">3 sensors</div><span class="arrow">→</span><div class="flowbox">Microcontroller</div><span class="arrow">→</span><div class="flowbox">Compare limits</div><span class="arrow">→</span><div class="flowbox">Display + alert</div></div><p class="flow-note">Concept flow only — the prototype circuit and performance are yet to be tested.</p></div>
+</div></section>
+
+<section id="prototype"><div class="wrap"><div class="section-head"><div class="kicker">05 · Methodology and prototype</div><h2>From identifying the need to testing the prototype.</h2><p>The project follows five planned stages, from research and design through to improvement.</p></div>
+<div class="steps">
+  <article class="step"><div class="step-no">1</div><h3>Identify problem</h3><p>List local water sources and define the screening need.</p></article>
+  <article class="step"><div class="step-no">2</div><h3>Research & survey</h3><p>Review safe-water guidance and plan a small sample survey.</p></article>
+  <article class="step"><div class="step-no">3</div><h3>Ideate & design</h3><p>Choose sensors, controller, display and alert logic.</p></article>
+  <article class="step"><div class="step-no">4</div><h3>Build prototype</h3><p>Connect the pH, turbidity and TDS sensor modules to an ESP32 and assemble the unit.</p></article>
+  <article class="step"><div class="step-no">5</div><h3>Test & improve</h3><p>Compare readings, check repeatability and refine thresholds.</p></article>
+</div>
+<div class="split" style="margin-top:38px">
+  <div class="card"><div class="card-icon">🧰</div><h3>Tools and materials</h3><p>ESP32 development board, pH sensor module, turbidity sensor module, TDS sensor module, 16×2 I²C LCD or OLED, LED, buzzer, breadboard, jumper wires, USB power and sample container.</p></div>
+  <div class="card"><div class="card-icon">📐</div><h3>Design priorities</h3><p>Low cost, portability, low power, locally available parts and a splash-resistant enclosure.</p></div>
+</div>
+</div></section>
+
+
+<section id="hardware" style="background:#edf7f5"><div class="wrap">
+  <div class="section-head"><div class="kicker">Hardware prototype concept</div><h2>ESP32-based water monitoring setup.</h2><p>This is the physical build plan for AquaAlert, inspired by an IoT water-quality monitoring setup. Sensor probes go into the sample; the electronics stay dry and safely separated.</p></div>
+  <div class="hardware-layout">
+    <div class="hardware-board">
+      <div class="board-top"><span>💧 AQUAALERT · ESP32</span><span class="board-live"><i></i> SYSTEM DESIGN</span></div>
+      <div class="esp-board"><div class="esp-chip">ESP32</div><div class="esp-pins">GPIO · ADC · Wi-Fi · Bluetooth</div><small>Microcontroller development board</small></div>
+      <div class="wire-lines">↙ &nbsp;&nbsp;&nbsp; ↓ &nbsp;&nbsp;&nbsp; ↘</div>
+      <div class="sensor-tiles"><div><b>⚗️ pH</b><small>pH sensor module</small></div><div><b>🌫️ Turbidity</b><small>Clarity sensor</small></div><div><b>🧪 TDS</b><small>Dissolved-solids sensor</small></div></div>
+      <div class="output-tiles"><div>📟 LCD / OLED display</div><div>🔔 LED + buzzer alert</div><div>📶 Wi-Fi dashboard</div></div>
+      <p class="board-caption">Concept layout — not a photograph of a completed or tested circuit.</p>
+    </div>
+    <div class="hardware-parts">
+      <article class="card"><div class="card-icon">🧠</div><h3>1. ESP32 controller</h3><p>Reads sensor-module outputs, processes the values and can send readings to a web dashboard over Wi-Fi.</p></article>
+      <article class="card"><div class="card-icon">🧪</div><h3>2. Three sensor modules</h3><p>pH, turbidity and TDS modules provide the three screening indicators for the water sample.</p></article>
+      <article class="card"><div class="card-icon">📟</div><h3>3. Display and alert</h3><p>An LCD/OLED shows readings. An LED or buzzer can indicate when a configured screening limit needs attention.</p></article>
+    </div>
+  </div>
+  <div class="flow"><div class="flowline"><div class="flowbox">Water sample</div><span class="arrow">→</span><div class="flowbox">Sensor probes</div><span class="arrow">→</span><div class="flowbox">ESP32</div><span class="arrow">→</span><div class="flowbox">LCD + Wi-Fi</div><span class="arrow">→</span><div class="flowbox">AquaAlert dashboard</div></div><p class="flow-note">Build sequence: assemble and calibrate each sensor module, then connect the ESP32 to the dashboard. Actual readings appear only after hardware integration.</p></div>
+  <div class="notice"><b>Build safety:</b> Keep the ESP32, breadboard, USB connection and other electronics away from water. Only the intended waterproof probe portions should contact the sample. Check each sensor module's voltage and ESP32 input compatibility before wiring.</div>
+</div></section>
+
+
+<section id="live-demo" style="background:#e7f7f3"><div class="wrap"><div class="section-head"><div class="kicker">Interactive prototype</div><h2>Try the AquaAlert water checker.</h2><p>Choose a sample or enter example readings to see how the screening interface responds. This is a browser simulation, not a real water test.</p></div>
+<div class="split" style="align-items:start">
+  <div class="card">
+    <h3 style="margin-top:0">Water sample readings</h3>
+    <label for="sample" style="display:block;font-weight:750;margin:14px 0 6px">Choose sample</label>
+    <select id="sample" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink)">
+      <option value="tap">Example: Tap water</option><option value="well">Example: Well water</option><option value="cloudy">Example: Cloudy water</option><option value="custom">Enter readings manually</option>
+    </select>
+    <label for="ph" style="display:block;font-weight:750;margin:16px 0 6px">pH: <output id="phOut">7.0</output></label>
+    <input id="ph" type="range" min="0" max="14" step="0.1" value="7" style="width:100%;accent-color:var(--teal)">
+    <label for="turbidity" style="display:block;font-weight:750;margin:16px 0 6px">Turbidity (NTU): <output id="turbidityOut">1</output></label>
+    <input id="turbidity" type="range" min="0" max="100" step="1" value="1" style="width:100%;accent-color:var(--teal)">
+    <label for="tds" style="display:block;font-weight:750;margin:16px 0 6px">TDS (ppm): <output id="tdsOut">150</output></label>
+    <input id="tds" type="range" min="0" max="2000" step="10" value="150" style="width:100%;accent-color:var(--teal)">
+    <button id="checkWater" class="btn btn-primary" type="button" style="border:0;margin-top:20px;cursor:pointer">Check sample</button>
+  </div>
+  <div class="dark-panel" aria-live="polite">
+    <div class="kicker" style="color:#8debdc">AquaAlert result</div><h3 id="resultTitle">Ready to check</h3><p id="resultText">Select a sample and press “Check sample” to view the screening result.</p>
+    <div class="screen-grid" style="margin-top:24px"><div><small>pH</small><b id="resultPh">—</b></div><div><small>TURBIDITY</small><b id="resultTurbidity">—</b></div><div><small>TDS</small><b id="resultTds">—</b></div><div><small>SCREENING</small><b id="resultStatus">Pending</b></div></div>
+    <p style="font-size:.82rem;margin-top:22px">Demo only: values are illustrative. This result does not establish that water is safe to drink. Use certified laboratory testing for drinking-water decisions.</p>
+  </div>
+</div></div></section>
+
+<section id="testing" style="background:#edf7f5"><div class="wrap"><div class="section-head"><div class="kicker">06 · Testing and results</div><h2>Testing is the next milestone.</h2><p>The presentation identifies the planned tests. Actual observed values have not yet been measured.</p></div>
+<div class="table-wrap"><table><thead><tr><th>Test / parameter</th><th>Expected</th><th>Observed</th><th>Remarks</th></tr></thead><tbody>
+<tr><td><b>pH reading</b></td><td>Stable repeat reading</td><td><span class="pending">To be measured</span></td><td>Calibrate with buffer solutions</td></tr>
+<tr><td><b>Turbidity</b></td><td>Detects clearer/cloudier samples</td><td><span class="pending">To be measured</span></td><td>Compare with reference samples</td></tr>
+<tr><td><b>TDS / conductivity</b></td><td>Shows dissolved-solids variation</td><td><span class="pending">To be measured</span></td><td>Compare against a reference meter</td></tr>
+</tbody></table></div>
+<div class="notice"><b>Important limitation:</b> The sensors do not confirm microbes or all chemical contaminants. AquaAlert is a first-level screening concept, not a substitute for certified laboratory water testing.</div>
+</div></section>
+
+<section class="impact" id="impact"><div class="wrap"><div class="section-head"><div class="kicker">07 · Expected impact and sustainability</div><h2>Supporting awareness at community level.</h2><p>The proposed device is designed to create social, environmental and economic value if developed and validated successfully.</p></div>
+<div class="grid">
+  <article class="card"><div class="card-icon">🤝</div><h3>Social impact</h3><p>Households and community volunteers can screen local sources. Earlier awareness can encourage timely confirmatory testing and safer decisions.</p></article>
+  <article class="card"><div class="card-icon">🌱</div><h3>Environmental impact</h3><p>Supports monitoring of wells and tanks. A reusable device may reduce dependence on disposable single-use test kits.</p></article>
+  <article class="card"><div class="card-icon">₹</div><h3>Economic impact</h3><p>Designed around affordable, replaceable components and could be adapted for schools and community monitoring programmes.</p></article>
+</div></div></section>
+
+<section id="team"><div class="wrap"><div class="section-head"><div class="kicker">08 · Our team</div><h2>Team Sustain X</h2><p>Building a concept for cleaner water awareness.</p></div>
+<div class="team"><div class="member"><b>Aiswaryaa U</b>ECE · A Section</div><div class="member"><b>Vishal T</b>ECE · A Section</div><div class="member"><b>Benat Surya W</b>ECE · A Section</div><div class="member"><b>Jalakandeshwaran V</b>ECE · A Section</div></div>
+</div></section>
+<div class="wrap" style="padding-bottom:75px"><div class="cta"><div class="eyebrow" style="justify-content:center">AquaAlert · SDG 6</div><h2>Helping communities notice<br>water-quality concerns earlier.</h2><p>Thank you for exploring our project.</p><a class="btn btn-primary" href="#home">Back to top ↑</a></div></div>
+</main>
+<footer><div class="wrap foot"><span><strong>AquaAlert</strong> · Low-Cost Water Quality Monitor</span><span>Team Sustain X · SDG 6: Clean Water and Sanitation</span></div></footer>
+<script>
+const menu=document.getElementById('menu'),links=document.getElementById('navlinks');
+menu.addEventListener('click',()=>links.classList.toggle('open'));
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+
+const sample=document.getElementById('sample');
+const ph=document.getElementById('ph'), turbidity=document.getElementById('turbidity'), tds=document.getElementById('tds');
+const presets={tap:[7,1,150],well:[7.4,4,320],cloudy:[6.2,35,780]};
+function updateOutputs(){document.getElementById('phOut').textContent=Number(ph.value).toFixed(1);document.getElementById('turbidityOut').textContent=turbidity.value;document.getElementById('tdsOut').textContent=tds.value;}
+[sample,ph,turbidity,tds].forEach(el=>el.addEventListener('input',()=>{if(el===sample&&presets[sample.value]){[ph.value,turbidity.value,tds.value]=presets[sample.value];}else if(el===sample&&sample.value==='custom'){/* keep current values for manual adjustment */}updateOutputs();}));
+document.getElementById('checkWater').addEventListener('click',()=>{
+ const p=Number(ph.value),t=Number(turbidity.value),d=Number(tds.value);
+ const flags=[];if(p<6.5||p>8.5)flags.push('pH is outside the example screening range');if(t>5)flags.push('turbidity is above the example screening threshold');if(d>500)flags.push('TDS is above the example screening threshold');
+ const status=flags.length?'Attention':'Within demo ranges';
+ document.getElementById('resultTitle').textContent=flags.length?'⚠ Check required':'✓ No demo alerts';
+ document.getElementById('resultText').textContent=flags.length?flags.join('; ')+'. Consider confirmatory testing.':'These example readings are within the demo thresholds. This does not certify drinking-water safety.';
+ document.getElementById('resultPh').textContent=p.toFixed(1);document.getElementById('resultTurbidity').textContent=t+' NTU';document.getElementById('resultTds').textContent=d+' ppm';document.getElementById('resultStatus').textContent=status;
+});
+updateOutputs();
+
+</script>
+</body>
+</html>
